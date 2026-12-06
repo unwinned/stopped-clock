@@ -1,0 +1,22 @@
+{
+  "name": "stopped-clock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reads the date off a set of crypto prices, using CoinMarketCap history as the clock.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "collect": "node --env-file-if-exists=.env scripts/collect.js",
+    "ask": "node --env-file-if-exists=.env scripts/ask.js",
+    "build": "node scripts/build.js",
+    "date": "node scripts/date.js",
+    "test": "node --test",
+    "serve": "python3 -m http.server 4173 --directory site"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

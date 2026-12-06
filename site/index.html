@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stopped Clock: what day is it inside your AI?</title>
+    <meta name="description" content="A set of crypto prices only ever existed on one day. Stopped Clock reads that day off a model's answer or any text, using CoinMarketCap price history." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#top" aria-label="Stopped Clock">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <path d="M16 8.5V16l5.5 3.5" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Stopped Clock</span>
+      </a>
+      <nav>
+        <a href="#models">Models</a>
+        <a href="#tool">Date a text</a>
+        <a href="#method">Method</a>
+        <a href="#receipts">Receipts</a>
+      </nav>
+      <span class="live" id="live" title="Where the prices on this page come from"><i></i><b>Loading prices</b></span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Built on the CoinMarketCap API</p>
+        <h1>Every AI model is a stopped clock. <em>This reads the time on it.</em></h1>
+        <p class="lead">
+          Ask a model what thirty coins cost and it answers from memory. Those thirty numbers only ever existed together
+          on one day. CoinMarketCap's price history tells us which one.
+        </p>
+        <div class="stats" id="stats"></div>
+        <div class="ruler" aria-hidden="true"></div>
+      </section>
+
+      <section id="models">
+        <div class="head">
+          <h2>Where each model's market <em>stopped</em></h2>
+          <p id="models-note"></p>
+        </div>
+        <div class="filters" id="filters" hidden></div>
+        <div class="legend" aria-label="Legend">
+          <span><i class="key dot"></i>Day its prices belong to</span>
+          <span><i class="key band"></i>80% interval</span>
+          <span><i class="key cutoff"></i>Cutoff it states</span>
+          <span><i class="key release"></i>Release day</span>
+        </div>
+        <div class="board" id="board" role="table" aria-label="Models and the day their prices belong to"></div>
+        <article class="reading" id="reading" aria-live="polite"></article>
+      </section>
+
+      <section id="tool">
+        <div class="head">
+          <h2>Date any text <em>by its prices</em></h2>
+          <p>
+            Paste a post, a chat answer or a market update. If it quotes at least three coin prices, the prices give
+            away the day it was written. Nothing you paste leaves this page.
+          </p>
+        </div>
+        <div class="tool">
+          <div class="pane">
+            <div class="chips" id="samples"></div>
+            <textarea id="text" rows="11" spellcheck="false" aria-label="Text with coin prices" placeholder="Bitcoin is trading at $68,000, ETH at $2,000, SOL at $85..."></textarea>
+            <p class="found" id="found"></p>
+          </div>
+          <article class="reading" id="tool-reading" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section id="method">
+        <div class="head">
+          <h2>How the date <em>is read</em></h2>
+        </div>
+        <ol class="steps">
+          <li><b>Prices in.</b> Up to thirty coins, one number each, taken from a model's answer or from the text you paste.</li>
+          <li><b>Every day is scored.</b> For each day in CoinMarketCap's daily history we measure how far the claimed prices are from that day's prices, coin by coin, and keep the median miss.</li>
+          <li><b>The best day wins.</b> The interval is where the best day lands when the basket of coins is resampled 200 times.</li>
+          <li><b>A verdict in plain words.</b> Under 5% typical miss the prices sit on one day. From 5% to 15% they point at a period. Above that, no day on record looks like them.</li>
+        </ol>
+        <div class="limits">
+          <h3>What this does not say</h3>
+          <ul>
+            <li>A model's memory is a blend of many days. The date is the single day that explains its answers best, not proof that it saw that day's prices.</li>
+            <li>The date is not the model's training cutoff. It is the market the model carries around, which can be older.</li>
+            <li>Daily prices are CoinMarketCap's 00:00 UTC snapshots, so a date is good to the day, not the hour.</li>
+            <li>Round guesses widen the interval. Three coins are the minimum; twenty or more give a date within days.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="receipts">
+        <div class="head">
+          <h2>The API calls <em>behind every number</em></h2>
+          <p>
+            Every price on this page came from one of these requests. Each row in a coin table links to the single
+            request that returns that coin on that day.
+          </p>
+        </div>
+        <div class="calls" id="calls"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Stopped Clock. Built for Build with CMC: API Hackathon.</span>
+      <span>Price data: <a href="https://coinmarketcap.com/api/" rel="noopener">CoinMarketCap API</a></span>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

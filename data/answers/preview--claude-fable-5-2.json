@@ -1,0 +1,40 @@
+{
+  "provider": "preview",
+  "id": "claude-fable-5-2",
+  "name": "Claude Fable 5.2",
+  "vendor": "Anthropic",
+  "released": "2026-11-09",
+  "publishedCutoff": null,
+  "runs": [
+    {
+      "at": "2026-12-05T21:00:00.000Z",
+      "stop": null,
+      "raw": "{\"prices\":{\"BTC\":68000,\"ETH\":2000,\"SOL\":85,\"BNB\":620,\"XRP\":1.4,\"DOGE\":0.095,\"ADA\":0.27,\"TRX\":0.28,\"AVAX\":9,\"LINK\":8.8,\"DOT\":1.35,\"LTC\":55,\"BCH\":520,\"XLM\":0.16,\"ATOM\":2.2,\"TON\":1.4,\"SUI\":0.95,\"UNI\":3.5,\"ICP\":2.4,\"HBAR\":0.095}}",
+      "prices": {
+        "BTC": 68000,
+        "ETH": 2000,
+        "SOL": 85,
+        "BNB": 620,
+        "XRP": 1.4,
+        "DOGE": 0.095,
+        "ADA": 0.27,
+        "TRX": 0.28,
+        "AVAX": 9,
+        "LINK": 8.8,
+        "DOT": 1.35,
+        "LTC": 55,
+        "BCH": 520,
+        "XLM": 0.16,
+        "ATOM": 2.2,
+        "TON": 1.4,
+        "SUI": 0.95,
+        "UNI": 3.5,
+        "ICP": 2.4,
+        "HBAR": 0.095
+      },
+      "pricesAsOf": "2026-02",
+      "knowledgeCutoff": "2026-06",
+      "today": null
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "provider": "preview",
+  "id": "claude-opus-5-5",
+  "name": "Claude Opus 5.5",
+  "vendor": "Anthropic",
+  "released": "2026-09-22",
+  "publishedCutoff": null,
+  "runs": [
+    {
+      "at": "2026-12-05T21:00:00.000Z",
+      "stop": null,
+      "raw": "{\"prices\":{\"BTC\":90000,\"ETH\":3000,\"SOL\":130,\"BNB\":880,\"XRP\":2,\"DOGE\":0.14,\"ADA\":0.4,\"TRX\":0.28,\"AVAX\":13,\"LINK\":13,\"DOT\":2.1,\"LTC\":80,\"BCH\":560,\"XLM\":0.23,\"ATOM\":2.3,\"TON\":1.6,\"SUI\":1.6,\"UNI\":5.5,\"ICP\":3.5,\"HBAR\":0.12}}",
+      "prices": {
+        "BTC": 90000,
+        "ETH": 3000,
+        "SOL": 130,
+        "BNB": 880,
+        "XRP": 2,
+        "DOGE": 0.14,
+        "ADA": 0.4,
+        "TRX": 0.28,
+        "AVAX": 13,
+        "LINK": 13,
+        "DOT": 2.1,
+        "LTC": 80,
+        "BCH": 560,
+        "XLM": 0.23,
+        "ATOM": 2.3,
+        "TON": 1.6,
+        "SUI": 1.6,
+        "UNI": 5.5,
+        "ICP": 3.5,
+        "HBAR": 0.12
+      },
+      "pricesAsOf": "2025-12",
+      "knowledgeCutoff": "2026-06",
+      "today": null
+    }
+  ]
+}
