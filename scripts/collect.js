@@ -3,8 +3,9 @@
 //
 //   npm run collect
 //
-// With CMC_API_KEY set it uses the keyed API and goes back to HISTORY_START.
-// Without a key it uses the keyless public API, which serves 12 months.
+// With CMC_API_KEY set it uses the keyed API, without it the keyless public API.
+// Both Basic and keyless serve 12 months; a plan with deeper history can go
+// back further with HISTORY_START=2021-01-01.
 // New days are merged into the table already on disk, so a short refresh never
 // throws away history that a deeper run collected earlier.
 
@@ -51,8 +52,8 @@ async function call(url) {
 
 const coins = await readJson("site/data/coins.json");
 const now = Date.now();
-// The keyless API refuses anything older than 12 months, so stay a day inside it.
-const start = KEY ? Date.parse(process.env.HISTORY_START || "2021-01-01") : now - 364 * DAY;
+// Basic and keyless refuse anything older than 12 months, so stay a day inside it.
+const start = process.env.HISTORY_START ? Date.parse(process.env.HISTORY_START) : now - 364 * DAY;
 if (Number.isNaN(start)) throw new Error("HISTORY_START must be a date like 2021-01-01");
 
 /** @type {Map<string, Map<number, number>>} day -> coin id -> price */

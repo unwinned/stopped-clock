@@ -94,7 +94,7 @@ function scoreDays(rows, pick, dayCount, minCoins, out) {
  *   miss: number,                 // typical relative error on the best day, 0.04 = 4%
  *   interval: { from: string, to: string, fromIndex: number, toIndex: number },
  *   curve: Float64Array,          // miss for every day (NaN where not scored)
- *   atEdge: boolean,              // best day is the first day we have: the truth may be older
+ *   atEdge: boolean,              // best day is in the first week we have: the truth may be older
  *   coins: { symbol: string, claimed: number, actual: number|null, error: number|null }[],
  * }}
  */
@@ -143,7 +143,8 @@ export function fitDate(prepared, claim, options = {}) {
     miss: Math.expm1(logCurve[index]),
     interval: { from: prepared.days[fromIndex], to: prepared.days[toIndex], fromIndex, toIndex },
     curve: logCurve.map((score) => Math.expm1(score)),
-    atEdge: index === firstScored,
+    // Within the first week the curve is usually still falling toward the edge.
+    atEdge: index - firstScored < 7,
     coins: used.map(({ symbol, at, claimed }) => {
       const log = prepared.logs[at][index];
       const actual = log === log ? Math.exp(log) : null;

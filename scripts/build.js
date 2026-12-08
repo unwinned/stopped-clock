@@ -73,7 +73,9 @@ for (const file of files) {
   });
 }
 
-models.sort((a, b) => (b.fit?.day ?? "").localeCompare(a.fit?.day ?? ""));
+// Dated models first, newest market on top; then the ones no day fits.
+const dated = (model) => (model.fit && model.fit.verdict !== "none" ? 1 : 0);
+models.sort((a, b) => dated(b) - dated(a) || (b.fit?.day ?? "").localeCompare(a.fit?.day ?? ""));
 
 await writeFile(
   new URL("site/data/results.json", root),
@@ -83,7 +85,7 @@ await writeFile(
 for (const model of models) {
   const fit = model.fit;
   console.log(
-    `${model.name.padEnd(24)} ${fit ? `${fit.day}  [${fit.from} .. ${fit.to}]  miss ${(fit.miss * 100).toFixed(1)}%  ${fit.verdict}${fit.atEdge ? "  (first day on record)" : ""}` : "no fit"}`,
+    `${model.name.padEnd(24)} ${fit ? `${fit.day}  [${fit.from} .. ${fit.to}]  miss ${(fit.miss * 100).toFixed(1)}%  ${fit.verdict}${fit.atEdge ? "  (first week on record)" : ""}` : "no fit"}`,
   );
 }
 console.log(`\n${models.length} models -> site/data/results.json`);

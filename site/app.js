@@ -192,7 +192,7 @@ function renderReading(box, { kicker, claim, fit, facts = [], empty }) {
   let sentence;
   if (kind === "none") {
     sentence = `The closest day on record is ${fmtDay(fit.day)}, and even there the typical miss is ${fmtPct(fit.miss)}. These numbers never existed together.`;
-    if (fit.atEdge) sentence = `The best match is the first day in this table (${fmtDay(fit.day)}) with a typical miss of ${fmtPct(fit.miss)}. The prices are probably older than the table.`;
+    if (fit.atEdge) sentence = `The best match is in the first week of this table (${fmtDay(fit.day)}) with a typical miss of ${fmtPct(fit.miss)}. The prices are probably older than the table.`;
   } else {
     sentence = `${kind === "sharp" ? "These prices sit on one day" : "These prices point at a period around this day"}: ${fmtAgo(ago)}. 80% interval ${fmtDay(fit.interval.from)} to ${fmtDay(fit.interval.to)}. Typical miss ${fmtPct(fit.miss)} across ${count} coins.`;
   }

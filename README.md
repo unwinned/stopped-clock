@@ -33,6 +33,9 @@ with three coins the method does not work, which is why three is the minimum and
   that the model saw that day's prices.
 - The date is not the training cutoff. It is the market the model carries around, which can be older.
 - Daily prices are CoinMarketCap's 00:00 UTC snapshots, so a date is good to the day, not the hour.
+- The price table covers one year, December 2025 to December 2026: what CoinMarketCap's free plans serve. A model
+  whose prices are older lands on the first day of the table and is marked "older than this table". With a plan
+  that has deeper history, `HISTORY_START=2021-01-01 npm run collect` widens the table and the same build dates them.
 
 ## CoinMarketCap API endpoints used
 
@@ -106,7 +109,7 @@ Keys, all optional, all read from `.env` and never written anywhere else:
 
 | Variable | Without it |
 | --- | --- |
-| `CMC_API_KEY` | The collector uses the keyless public API and gets 12 months of history. |
+| `CMC_API_KEY` | The collector uses the keyless public API. Both get 12 months of history unless `HISTORY_START` is set on a plan that allows more. |
 | `ANTHROPIC_API_KEY` | Claude models are skipped. |
 | `OPENROUTER_API_KEY` | Models from other vendors (`models.json`) are skipped. |
 

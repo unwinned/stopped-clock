@@ -1,10 +1,10 @@
 {
-  "request": "https://pro-api.coinmarketcap.com/public-api/v3/cryptocurrency/quotes/historical?id=1,1027,5426,1839,52,74,2010,1958,5805,1975,6636,2,1831,512,3794,11419,20947,7083,8916,4642&interval=daily&time_start=2025-12-06T21:17:09.802Z&time_end=2026-12-05T21:17:09.802Z&convert=USD",
+  "request": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/historical?id=1,1027,5426,1839,52,74,2010,1958,5805,1975,6636,2,1831,512,3794,11419,20947,7083,8916,4642&interval=daily&time_start=2025-12-08T00:00:00.000Z&time_end=2026-12-08T00:00:00.000Z&convert=USD",
   "status": {
-    "timestamp": "2026-12-05T21:17:10.204Z",
+    "timestamp": "2026-12-08T20:24:08.406Z",
     "error_code": 0,
     "error_message": null,
-    "elapsed": 242,
+    "elapsed": 175,
     "credit_count": 73,
     "notice": null
   },
@@ -17,36 +17,36 @@
       "is_fiat": 0,
       "quotes": [
         {
-          "timestamp": "2025-12-07T00:00:00.000Z",
+          "timestamp": "2025-12-09T00:00:00.000Z",
           "quote": {
             "USD": {
-              "price": 89235.89304835518,
-              "percent_change_1h": -0.083029522354,
-              "percent_change_24h": -0.139819079079,
-              "percent_change_7d": -1.762307390908,
-              "percent_change_30d": -11.907662634367,
-              "volume_24h": 37988348593.61,
-              "market_cap": 1781018140841.3188,
-              "circulating_supply": 19958540,
-              "total_supply": 19958540,
-              "timestamp": "2025-12-07T00:00:00.000Z"
+              "price": 90644.1441529918,
+              "percent_change_1h": -0.207244866044,
+              "percent_change_24h": 0.240192626341,
+              "percent_change_7d": 5.026352935074,
+              "percent_change_30d": -11.382875809878,
+              "volume_24h": 57367187298.19,
+              "market_cap": 1809212339086.5046,
+              "circulating_supply": 19959506,
+              "total_supply": 19959506,
+              "timestamp": "2025-12-09T00:00:00.000Z"
             }
           }
         },
         {
-          "timestamp": "2025-12-08T00:00:00.000Z",
+          "timestamp": "2025-12-10T00:00:00.000Z",
           "quote": {
             "USD": {
-              "price": 90426.94529816044,
-              "percent_change_1h": 0.890878239144,
-              "percent_change_24h": 1.334723292521,
-              "percent_change_7d": 0.052112886249,
-              "percent_change_30d": -12.459230983883,
-              "volume_24h": 47500090099.53,
-              "market_cap": 1804831943767.656,
-              "circulating_supply": 19959006,
-              "total_supply": 19959006,
-              "timestamp": "2025-12-08T00:00:00.000Z"
+              "price": 92705.8780861286,
+              "percent_change_1h": -0.212749368299,
+              "percent_change_24h": 2.274536267513,
+              "percent_change_7d": 1.489472584448,
+              "percent_change_30d": -11.477542989422,
+              "volume_24h": 66885996496.29,
+              "market_cap": 1850401446599.4895,
+              "circulating_supply": 19959915,
+              "total_supply": 19959915,
+              "timestamp": "2025-12-10T00:00:00.000Z"
             }
           }
         }

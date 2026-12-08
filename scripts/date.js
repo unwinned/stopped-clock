@@ -26,4 +26,4 @@ console.log(kind === "none" ? `No day on record fits (closest: ${fit.day}, typic
 console.log(`80% interval  ${fit.interval.from} .. ${fit.interval.to}`);
 console.log(`typical miss  ${percent(fit.miss)} across ${fit.coins.filter((coin) => coin.actual).length} coins`);
 console.log(`days ago      ${daysBetween(fit.day, new Date().toISOString().slice(0, 10))}`);
-if (fit.atEdge) console.log(`note          best day is the first one in the table (${history.days[0]}): the prices may be older`);
+if (fit.atEdge) console.log(`note          best day is in the first week of the table (from ${history.days[0]}): the prices may be older`);
