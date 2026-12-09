@@ -43,8 +43,10 @@ const nowPrices = () => history.latest?.prices ?? Object.fromEntries(history.coi
 function renderStats() {
   const list = shown();
   const dated = list.filter(hasDate);
-  const ages = dated.filter((model) => model.released).map((model) => daysBetween(model.fit.day, model.released));
-  const gaps = dated.filter(statedCutoff).map((model) => daysBetween(model.fit.day, statedCutoff(model)));
+  const start = history.days[0];
+  // No day in the table fits, and the model itself puts its prices before the table starts.
+  const older = list.filter((model) => !hasDate(model) && asDay(model.says.pricesAsOf) && asDay(model.says.pricesAsOf) < start);
+  const stated = median(list.map((model) => asDay(model.says.pricesAsOf)).filter(Boolean).map(time));
   const now = nowPrices();
   const off = list.map((model) =>
     median(Object.entries(model.claim).filter(([symbol]) => now[symbol] > 0).map(([symbol, price]) => Math.abs(price / now[symbol] - 1))),
@@ -54,9 +56,9 @@ function renderStats() {
     h("div", { class: hero ? "stat hero-stat" : "stat" }, h("div", { class: "value" }, value ?? "–", unit && h("small", null, unit)), h("div", { class: "label" }, label));
 
   $("#stats").replaceChildren(
-    tile(median(ages) == null ? null : (median(ages) / 30.44).toFixed(1), "months", "Median age of a model's market on the day it shipped", true),
+    tile(`${older.length}`, `of ${list.length}`, `Models that remember a market older than this table, which starts on ${fmtDay(start)}`, true),
+    tile(stated == null ? null : new Date(stated).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }), null, "Median date the models give for their own prices"),
     tile(`${dated.length}`, `of ${list.length}`, "Models whose prices sit on a readable day"),
-    tile(median(gaps) == null ? null : (median(gaps) / 30.44).toFixed(1), "months", "Median distance between that day and the cutoff the model states"),
     tile(median(off) == null ? null : (median(off) * 100).toFixed(0), "%", "Typical gap between a remembered price and the price right now"),
   );
 }
