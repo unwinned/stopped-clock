@@ -34,14 +34,14 @@ with three coins the method does not work, which is why three is the minimum and
 - The date is not the training cutoff. It is the market the model carries around, which can be older.
 - Daily prices are CoinMarketCap's 00:00 UTC snapshots, so a date is good to the day, not the hour.
 - The price table covers one year, December 2025 to December 2026: what CoinMarketCap's free plans serve. A model
-  whose prices are older lands on the first day of the table and is marked "older than this table". With a plan
+  whose prices are older lands in the first week of the table and is marked "older than this table". With a plan
   that has deeper history, `HISTORY_START=2021-01-01 npm run collect` widens the table and the same build dates them.
 
 ## CoinMarketCap API endpoints used
 
 | Endpoint | What for |
 | --- | --- |
-| `GET /v3/cryptocurrency/quotes/historical` | The price table: daily USD prices for 30 coins. Keyed for depth (`npm run collect`), keyless from the visitor's browser for the days since the table was built, and keyless again for every per-coin receipt link. |
+| `GET /v3/cryptocurrency/quotes/historical` | The price table: daily USD prices for 30 coins. Keyed (`npm run collect`, a year on Basic), keyless from the visitor's browser for the days since the table was built, and keyless again for every per-coin receipt link. |
 | `GET /v3/cryptocurrency/quotes/latest` | Prices right now, for the "gap to today's price" figure and the "prices right now" example. Called keyless from the browser on every visit. |
 | `GET /v1/cryptocurrency/map` | Used once to resolve the CoinMarketCap ids in `site/data/coins.json`, so every request is by id and not by ticker. |
 
