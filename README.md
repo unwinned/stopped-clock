@@ -14,6 +14,8 @@ It does two things with the same method:
 
 Built for the *Build with CMC: API Hackathon*, track **Data and Visualisation**.
 
+**Live:** [stopped-clock.vercel.app](https://stopped-clock.vercel.app) · **Demo video:** [youtu.be/6xynlGKJwrU](https://youtu.be/6xynlGKJwrU)
+
 ## How the date is read
 
 1. **Prices in.** Up to thirty coins, one number each.
